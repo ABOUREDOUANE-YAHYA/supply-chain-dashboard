@@ -4,7 +4,7 @@ import seaborn as sns
 import streamlit as st
 
 # --- CONFIG ---
-st.set_page_config(page_title="Supply Chain Dashboard", layout="wide", page_icon="📦")
+st.set_page_config(page_title="Supply Chain Dashboard", layout="wide", page_icon="")
 
 # --- STYLE ---
 st.markdown("""
@@ -67,7 +67,7 @@ def load_data():
 df = load_data()
 
 # --- SIDEBAR FILTERS ---
-st.sidebar.title("📦 Filters")
+st.sidebar.title("Filters")
 
 # Filtre Année
 years = sorted(df["Order Year"].unique())
@@ -106,11 +106,11 @@ sales_range = st.sidebar.slider(
 )
 
 # Bouton reset
-if st.sidebar.button("🔄 Reset Filters"):
+if st.sidebar.button("Reset Filters"):
     st.rerun()
 
 st.sidebar.markdown("---")
-st.sidebar.caption(f"📊 {len(df):,} total orders in dataset")
+st.sidebar.caption(f"{len(df):,} total orders in dataset")
 
 # --- APPLIQUER LES FILTRES ---
 filtered = df.copy()
@@ -131,7 +131,7 @@ filtered = filtered[
 
 # Vérification si aucun résultat
 if len(filtered) == 0:
-    st.warning("⚠️ Aucun résultat pour ces filtres. Essaie de les élargir.")
+    st.warning("Aucun résultat pour ces filtres. Essaie de les élargir.")
     st.stop()
 
 # --- HEADER ---
